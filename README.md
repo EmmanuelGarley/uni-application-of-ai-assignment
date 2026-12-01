@@ -42,3 +42,6 @@ Capture three webcam images of different consenting participants. Record at leas
 - https://www.gradio.app/docs/gradio/audio
 
 Review and understand the code, conduct your own tests, and disclose AI assistance as required by university policy.
+
+## Standard HTML interface
+Netlify publishes frontend/ only. The original Gradio demonstration remains available, but the new HTML interface calls the Python FastAPI adapter in api.py. Run locally with `uvicorn api:app --port 7860`. Render runs the same interface and API from one origin. To connect the Netlify frontend, deploy the Render Blueprint first, then set the Netlify build environment variable PUBLIC_AI_API_URL to the actual HTTPS Render origin and redeploy. Until configured, the page explicitly reports that the Python service is disconnected. No browser-only substitute is used.
