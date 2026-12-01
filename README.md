@@ -1,0 +1,42 @@
+---
+title: Multimodal AI Lab
+emoji: 🧠
+sdk: gradio
+sdk_version: 5.49.1
+app_file: app.py
+python_version: "3.11"
+---
+
+# Multimodal AI Lab — AAI202 Assessment 3
+
+Educational demonstration of webcam face detection and microphone speech recognition. No identity recognition or database.
+
+## Run locally
+Use Python 3.11:
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+On Windows activate with `.venv\Scripts\activate`. Open the local URL printed in the terminal and grant camera/microphone permissions.
+
+## Architecture
+Browser webcam → RGB NumPy array → grayscale → pretrained OpenCV Haar cascade → bounding boxes and face count.
+Browser microphone → WAV recording → SpeechRecognition → Google recognition service → transcription.
+
+The Google recognition endpoint is a demonstration dependency, requires internet, and may be unavailable or rate limited. Audio is sent to Google; only use non-sensitive speech. Gradio temporarily caches inputs/outputs on the server; periodic cache cleanup is enabled. No permanent application-level storage is implemented.
+
+## Deployment
+Create a Gradio Space at https://huggingface.co/new-space and copy these repository files to its Git repository. The README metadata selects the runtime. No API key is configured. Use the HTTPS Space URL and allow browser device permissions. GitHub alone does not execute Python.
+
+## Assessment testing
+Capture three webcam images of different consenting participants. Record at least three sentences of 4–9 words. Compare actual results against expected results, note lighting/noise conditions, and collect screenshots privately. See TESTING.md. Do not commit personal recordings or photos to this public repository.
+
+## References
+- https://docs.opencv.org/4.x/db/d28/tutorial_cascade_classifier.html
+- https://github.com/Uberi/speech_recognition
+- https://www.gradio.app/docs/gradio/image
+- https://www.gradio.app/docs/gradio/audio
+
+Review and understand the code, conduct your own tests, and disclose AI assistance as required by university policy.
