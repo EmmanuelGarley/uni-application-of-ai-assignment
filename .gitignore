@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+recordings/
+testing_results/
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+*.png
