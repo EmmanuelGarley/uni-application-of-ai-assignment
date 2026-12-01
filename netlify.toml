@@ -1,0 +1,4 @@
+[build.environment]
+  # Pin Python so pip installs prebuilt wheels (e.g. pydantic-core) instead of
+  # compiling from source, which needs a Rust toolchain the build image lacks.
+  PYTHON_VERSION = "3.11"
